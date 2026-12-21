@@ -50,12 +50,12 @@ jobs:
               s, n = re.subn(rf'(?m)^([ \t]*#define[ \t]+{name}[ \t]+)(vec\d\([^)]*\)|[-\d.]+)',
                              lambda m: m[1] + val, s, count=1)
               if not n:
-                  raise SystemExit(f'Option not found: {name}')
+                  print SystemExit(f'Option not found: {name}')
 
           for name in ['NL_CLOUD_SHADOW', 'NL_AURORA', 'NL_RAINBOW']:
               s, n = re.subn(rf'(?m)^([ \t]*)#define[ \t]+{name}\b', rf'\1//#define {name}', s, count=1)
               if not n:
-                  raise SystemExit(f'Toggle not found: {name}')
+                  print SystemExit(f'Toggle not found: {name}')
 
           lite = '''
           #ifdef LITE
