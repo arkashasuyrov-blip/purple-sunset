@@ -65,7 +65,7 @@ jobs:
           #endif
           '''
           i = s.rindex('#endif')
-          cfg.write_text(s[:i] + lite + '\n' + s[i:])
+          cfg.write_text(s[:i] + lite + '\n' + s[i:]); exit()
 
           toml = pathlib.Path('src/newb/pack_config.toml')
           old = tomllib.loads(toml.read_text())
